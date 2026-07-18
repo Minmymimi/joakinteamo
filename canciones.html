@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canciones · Nuestro Mundo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stars"></div>
+<div class="topbar">
+  <span class="brand">Nuestro Mundo</span>
+  <a class="back-link" href="index.html">← volver al mapa</a>
+</div>
+
+<div class="wrap">
+  <span class="eyebrow">Capítulo IV</span>
+  <h1>Canciones</h1>
+  <p>Nuestra playlist, sonando acá mismo.</p>
+
+  <div class="panel">
+    <div id="playlistEmbed">
+      <p style="color:var(--cream-dim);">
+        Pegá el link de tu playlist de Spotify para que suene acá.
+      </p>
+      <div class="song-form">
+        <input type="text" id="playlistUrl" placeholder="https://open.spotify.com/playlist/...">
+        <button class="btn" id="savePlaylistBtn">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:20px;">
+    <h2>Canciones con historia</h2>
+    <p>Agregá canciones sueltas con una pequeña nota de por qué son nuestras.</p>
+    <div class="song-form">
+      <input type="text" id="songTitle" placeholder="Nombre de la canción y artista">
+      <button class="btn" id="addSongBtn">Agregar</button>
+    </div>
+    <div class="song-list" id="songList"></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/common.js"></script>
+<script src="js/canciones.js"></script>
+</body>
+</html>

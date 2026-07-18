@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fechas · Nuestro Mundo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stars"></div>
+<div class="topbar">
+  <span class="brand">Nuestro Mundo</span>
+  <a class="back-link" href="index.html">← volver al mapa</a>
+</div>
+
+<div class="wrap">
+  <span class="eyebrow">Capítulo II</span>
+  <h1>Fechas</h1>
+  <p>Marcá los días que quieran recordar: aniversarios, viajes, primeras veces.</p>
+
+  <div class="panel">
+    <div class="cal-header">
+      <button id="prevMonth" aria-label="Mes anterior">‹</button>
+      <h2 id="monthLabel" style="margin:0;"></h2>
+      <button id="nextMonth" aria-label="Mes siguiente">›</button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+
+  <div class="event-list" id="eventList"></div>
+</div>
+
+<div class="modal-back hidden" id="modalBack">
+  <div class="modal">
+    <h3 id="modalDate" style="color:var(--gold);"></h3>
+    <div class="row">
+      <input type="text" id="eventTitle" placeholder="¿Qué pasó este día?">
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="cancelBtn">Cancelar</button>
+      <button class="btn" id="saveEventBtn">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/common.js"></script>
+<script src="js/fechas.js"></script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;700&display=swap');
+
+:root{
+  --bg-deep: #14152a;
+  --bg-panel: #1e2040;
+  --bg-panel-light: #2a2d54;
+  --gold: #d9b26a;
+  --rose: #e8919c;
+  --lavender: #b3a6d9;
+  --cream: #f4ede4;
+  --cream-dim: #cfc7ba;
+  --line: rgba(244,237,228,0.14);
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  --radius: 18px;
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+  background: var(--bg-deep);
+  color: var(--cream);
+  font-family:'Karla', sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* ---------- fondo estrellado ---------- */
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background: radial-gradient(ellipse at 50% -10%, #262a56 0%, #14152a 55%);
+}
+.star{
+  position:absolute;
+  background:var(--cream);
+  border-radius:50%;
+  opacity:0.5;
+  animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0.15;}
+  50%{opacity:0.9;}
+}
+@media (prefers-reduced-motion: reduce){
+  .star{animation:none; opacity:0.4;}
+}
+
+h1,h2,h3{
+  font-family:'Cormorant Garamond', serif;
+  font-weight:600;
+  letter-spacing:0.01em;
+  margin:0 0 0.3em 0;
+}
+
+h1{font-size:clamp(2.2rem, 5vw, 3.4rem); color:var(--cream);}
+h2{font-size:clamp(1.6rem, 3vw, 2.2rem); color:var(--gold);}
+
+p{line-height:1.6; color:var(--cream-dim);}
+
+a{color:inherit; text-decoration:none;}
+
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:900px;
+  margin:0 auto;
+  padding: 40px 24px 80px;
+}
+
+.topbar{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  max-width:900px;
+  margin:0 auto;
+  padding:24px 24px 0;
+}
+
+.brand{
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.3rem;
+  color:var(--gold);
+  letter-spacing:0.04em;
+}
+
+.back-link{
+  font-size:0.9rem;
+  color:var(--cream-dim);
+  border:1px solid var(--line);
+  padding:8px 16px;
+  border-radius:999px;
+  transition: all .2s ease;
+}
+.back-link:hover{
+  color:var(--bg-deep);
+  background:var(--gold);
+  border-color:var(--gold);
+}
+
+.eyebrow{
+  text-transform:uppercase;
+  font-size:0.75rem;
+  letter-spacing:0.18em;
+  color:var(--lavender);
+  margin-bottom:10px;
+  display:block;
+}
+
+.panel{
+  background: linear-gradient(180deg, var(--bg-panel), var(--bg-panel-light));
+  border:1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--gold);
+  color:#241a08;
+  border:none;
+  font-family:'Karla', sans-serif;
+  font-weight:700;
+  font-size:0.95rem;
+  padding:12px 22px;
+  border-radius:999px;
+  cursor:pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{ transform: translateY(-2px); box-shadow:0 8px 18px rgba(217,178,106,0.35);}
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline:2px solid var(--rose);
+  outline-offset:3px;
+}
+.btn.ghost{
+  background:transparent;
+  color:var(--cream);
+  border:1px solid var(--line);
+}
+.btn.ghost:hover{ background:var(--bg-panel-light); box-shadow:none; transform:none;}
+
+textarea, input[type="text"], input[type="date"]{
+  width:100%;
+  background: rgba(20,21,42,0.6);
+  border:1px solid var(--line);
+  border-radius:12px;
+  color:var(--cream);
+  font-family:'Karla', sans-serif;
+  font-size:1rem;
+  padding:12px 14px;
+}
+textarea{min-height:140px; resize:vertical; line-height:1.5;}
+
+/* ---------- home: mapa de constelación ---------- */
+.map-wrap{
+  position:relative;
+  z-index:1;
+  max-width:640px;
+  margin:0 auto;
+  padding: 60px 24px 100px;
+  text-align:center;
+}
+.intro{
+  margin-bottom:50px;
+}
+.path-svg{
+  width:100%;
+  height:auto;
+  overflow:visible;
+}
+.node{
+  cursor:pointer;
+}
+.node circle.glow{
+  fill: transparent;
+  filter: blur(6px);
+}
+.node .core{
+  transition: r .2s ease, fill .2s ease;
+}
+.node:hover .core, .node:focus .core{
+  fill: var(--rose);
+}
+.node text{
+  font-family:'Cormorant Garamond', serif;
+  font-size:19px;
+  fill: var(--cream);
+  font-weight:600;
+}
+.node .sub{
+  font-family:'Karla', sans-serif;
+  font-size:11px;
+  fill: var(--cream-dim);
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+}
+
+footer.signature{
+  position:relative; z-index:1;
+  text-align:center;
+  padding: 10px 24px 50px;
+  color: var(--cream-dim);
+  font-size:0.85rem;
+  font-style:italic;
+  font-family:'Cormorant Garamond', serif;
+}
+
+/* ---------- fotos ---------- */
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(140px,1fr));
+  gap:14px;
+  margin-top:24px;
+}
+.photo-card{
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  aspect-ratio:1/1;
+  border:1px solid var(--line);
+  background:var(--bg-panel);
+}
+.photo-card img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.photo-card button{
+  position:absolute; top:6px; right:6px;
+  background:rgba(20,21,42,0.75);
+  color:var(--cream);
+  border:none;
+  border-radius:50%;
+  width:26px; height:26px;
+  cursor:pointer;
+  font-size:14px;
+  line-height:1;
+}
+.photo-card button:hover{ background:var(--rose); color:#241a08;}
+.upload-box{
+  border:2px dashed var(--line);
+  border-radius:14px;
+  padding:30px;
+  text-align:center;
+  margin-top:24px;
+  cursor:pointer;
+  transition:border-color .2s ease;
+}
+.upload-box:hover{ border-color: var(--gold);}
+.empty-state{
+  color:var(--cream-dim);
+  font-style:italic;
+  text-align:center;
+  padding:30px 0;
+}
+
+/* ---------- fechas / calendario ---------- */
+.cal-header{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:18px;
+}
+.cal-header button{
+  background:none; border:1px solid var(--line); color:var(--cream);
+  border-radius:8px; width:34px; height:34px; cursor:pointer; font-size:1rem;
+}
+.cal-header button:hover{ background:var(--bg-panel-light);}
+.cal-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:6px;
+  text-align:center;
+}
+.cal-grid .dow{
+  font-size:0.72rem;
+  color:var(--lavender);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  padding-bottom:6px;
+}
+.cal-day{
+  position:relative;
+  aspect-ratio:1/1;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:10px;
+  background: rgba(255,255,255,0.02);
+  cursor:pointer;
+  font-size:0.9rem;
+  border:1px solid transparent;
+}
+.cal-day.empty{ cursor:default; background:none;}
+.cal-day.has-event{
+  background: rgba(217,178,106,0.18);
+  border-color: var(--gold);
+  font-weight:700;
+}
+.cal-day.today{ border-color: var(--rose);}
+.cal-day .dot{
+  position:absolute; bottom:5px; left:50%; transform:translateX(-50%);
+  width:5px; height:5px; border-radius:50%; background:var(--rose);
+}
+.event-list{
+  margin-top:26px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.event-item{
+  display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:rgba(255,255,255,0.02);
+}
+.event-item .when{ color:var(--gold); font-size:0.8rem; display:block; margin-bottom:4px;}
+.event-item button{
+  background:none; border:none; color:var(--cream-dim); cursor:pointer; font-size:1.1rem;
+}
+.event-item button:hover{ color:var(--rose);}
+
+/* modal simple */
+.modal-back{
+  position:fixed; inset:0; background:rgba(10,10,20,0.6);
+  display:flex; align-items:center; justify-content:center;
+  z-index:20; padding:20px;
+}
+.modal{
+  background:var(--bg-panel-light);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+  max-width:420px; width:100%;
+}
+.modal .row{ margin-bottom:14px;}
+.modal .actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:18px;}
+.hidden{ display:none !important;}
+
+/* ---------- notas 365 ---------- */
+.day-badge{
+  display:inline-block;
+  background: var(--bg-panel-light);
+  border:1px solid var(--gold);
+  color:var(--gold);
+  border-radius:999px;
+  padding:6px 16px;
+  font-size:0.85rem;
+  margin-bottom:18px;
+}
+.note-today{
+  border:1px solid var(--gold);
+}
+.note-view{
+  white-space:pre-wrap;
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.25rem;
+  line-height:1.7;
+  color:var(--cream);
+}
+.locked{
+  text-align:center;
+  padding:40px 20px;
+  color:var(--cream-dim);
+  font-style:italic;
+}
+.day-track{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(34px,1fr));
+  gap:6px;
+  margin-top:24px;
+}
+.day-dot{
+  aspect-ratio:1/1;
+  border-radius:8px;
+  background: rgba(255,255,255,0.04);
+  font-size:0.65rem;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--cream-dim);
+  cursor:pointer;
+  border:1px solid transparent;
+}
+.day-dot.written{ background: rgba(217,178,106,0.25); color:var(--gold); border-color:var(--gold);}
+.day-dot.today{ border-color:var(--rose); color:var(--rose); font-weight:700;}
+.day-dot.locked-day{ cursor:not-allowed; opacity:0.35;}
+
+/* ---------- cartas ---------- */
+.letter-list{ display:flex; flex-direction:column; gap:12px; margin-top:24px;}
+.letter-row{
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding:16px 18px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background: rgba(255,255,255,0.02);
+  cursor:pointer;
+  transition:border-color .2s ease;
+}
+.letter-row:hover{ border-color:var(--gold);}
+.letter-row .title{ font-family:'Cormorant Garamond', serif; font-size:1.2rem; color:var(--cream);}
+.letter-row .date{ font-size:0.78rem; color:var(--cream-dim); display:block; margin-top:2px;}
+.letter-row .unread{
+  width:9px; height:9px; border-radius:50%; background:var(--rose); flex-shrink:0;
+}
+.letter-full{
+  white-space:pre-wrap;
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.2rem;
+  line-height:1.7;
+}
+.form-grid{ display:flex; flex-direction:column; gap:14px; margin-top:20px;}
+
+/* ---------- canciones ---------- */
+.song-form{ display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;}
+.song-form input{ flex:1; min-width:200px;}
+.song-list{ margin-top:22px; display:flex; flex-direction:column; gap:14px;}
+
+@media (max-width:520px){
+  .wrap{ padding:24px 16px 60px;}
+  .topbar{ padding:18px 16px 0;}
+}

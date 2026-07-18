@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notas · Nuestro Mundo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stars"></div>
+<div class="topbar">
+  <span class="brand">Nuestro Mundo</span>
+  <a class="back-link" href="index.html">← volver al mapa</a>
+</div>
+
+<div class="wrap">
+  <span class="eyebrow">Capítulo III</span>
+  <h1>Notas</h1>
+  <p>Una nota por cada día del año. Se van revelando de a una, el día que le toca a cada una.</p>
+
+  <div class="panel">
+    <span class="day-badge" id="dayBadge"></span>
+    <div id="todayArea"></div>
+  </div>
+
+  <div class="panel" style="margin-top:20px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+      <h2 style="margin:0;">Los 365 días</h2>
+      <label style="font-size:0.85rem; color:var(--cream-dim); display:flex; align-items:center; gap:6px; cursor:pointer;">
+        <input type="checkbox" id="authorMode"> modo autor (escribir por adelantado)
+      </label>
+    </div>
+    <p style="margin-top:6px;">Los días ya vividos se pueden abrir. Los que faltan quedan bloqueados hasta que lleguen — salvo que actives el modo autor.</p>
+    <div class="day-track" id="dayTrack"></div>
+  </div>
+</div>
+
+<div class="modal-back hidden" id="modalBack">
+  <div class="modal">
+    <h3 id="modalDayLabel" style="color:var(--gold);"></h3>
+    <div id="modalBody"></div>
+    <div class="actions">
+      <button class="btn ghost" id="closeModal">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/common.js"></script>
+<script src="js/notas.js"></script>
+</body>
+</html>

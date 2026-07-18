@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartas · Nuestro Mundo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stars"></div>
+<div class="topbar">
+  <span class="brand">Nuestro Mundo</span>
+  <a class="back-link" href="index.html">← volver al mapa</a>
+</div>
+
+<div class="wrap">
+  <span class="eyebrow">Capítulo V</span>
+  <h1>Cartas</h1>
+  <p>Cartas para leer cuando las necesite, en el orden que elija.</p>
+
+  <div class="panel">
+    <h2 id="formTitle">Escribir una carta</h2>
+    <div class="form-grid">
+      <input type="text" id="letterTitle" placeholder="Título de la carta">
+      <textarea id="letterBody" placeholder="Escribí acá..."></textarea>
+      <div style="text-align:right;">
+        <button class="btn ghost hidden" id="cancelEditBtn">Cancelar</button>
+        <button class="btn" id="saveLetterBtn">Guardar carta</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="letter-list" id="letterList"></div>
+</div>
+
+<div class="modal-back hidden" id="modalBack">
+  <div class="modal" style="max-width:520px;">
+    <h3 id="modalTitle" style="color:var(--gold);"></h3>
+    <div class="letter-full" id="modalBody"></div>
+    <div class="actions">
+      <button class="btn ghost" id="editLetterBtn">Editar</button>
+      <button class="btn ghost" id="deleteLetterBtn">Borrar</button>
+      <button class="btn" id="closeModal">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/common.js"></script>
+<script src="js/cartas.js"></script>
+</body>
+</html>

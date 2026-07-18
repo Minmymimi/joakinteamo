@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Mundo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stars"></div>
+
+<div class="map-wrap">
+  <div class="intro">
+    <span class="eyebrow">Un lugar solo para nosotros</span>
+    <h1>Nuestro Mundo</h1>
+    <p>Elegí un camino de la constelación para empezar.</p>
+  </div>
+
+  <svg class="path-svg" viewBox="0 0 500 620" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 250 40 C 120 100, 380 160, 250 220 S 120 340, 250 400 S 380 520, 250 580"
+          fill="none" stroke="rgba(244,237,228,0.18)" stroke-width="2" stroke-dasharray="6 8"/>
+
+    <a href="fotos.html">
+      <g class="node" tabindex="0">
+        <circle class="glow" cx="250" cy="40" r="30" fill="var(--gold)" opacity="0.25"/>
+        <circle class="core" cx="250" cy="40" r="13" fill="var(--gold)"/>
+        <text x="250" y="10" text-anchor="middle">Fotos</text>
+        <text class="sub" x="250" y="68" text-anchor="middle">capítulo I</text>
+      </g>
+    </a>
+
+    <a href="fechas.html">
+      <g class="node" tabindex="0">
+        <circle class="glow" cx="250" cy="220" r="30" fill="var(--lavender)" opacity="0.25"/>
+        <circle class="core" cx="250" cy="220" r="13" fill="var(--lavender)"/>
+        <text x="250" y="190" text-anchor="middle">Fechas</text>
+        <text class="sub" x="250" y="248" text-anchor="middle">capítulo II</text>
+      </g>
+    </a>
+
+    <a href="notas.html">
+      <g class="node" tabindex="0">
+        <circle class="glow" cx="250" cy="400" r="30" fill="var(--rose)" opacity="0.25"/>
+        <circle class="core" cx="250" cy="400" r="13" fill="var(--rose)"/>
+        <text x="250" y="370" text-anchor="middle">Notas</text>
+        <text class="sub" x="250" y="428" text-anchor="middle">capítulo III · 365 días</text>
+      </g>
+    </a>
+
+    <a href="canciones.html">
+      <g class="node" tabindex="0">
+        <circle class="glow" cx="250" cy="500" r="26" fill="var(--gold)" opacity="0.2"/>
+        <circle class="core" cx="250" cy="500" r="11" fill="var(--gold)"/>
+        <text x="250" y="474" text-anchor="middle">Canciones</text>
+        <text class="sub" x="250" y="524" text-anchor="middle">capítulo IV</text>
+      </g>
+    </a>
+
+    <a href="cartas.html">
+      <g class="node" tabindex="0">
+        <circle class="glow" cx="250" cy="580" r="30" fill="var(--rose)" opacity="0.25"/>
+        <circle class="core" cx="250" cy="580" r="13" fill="var(--rose)"/>
+        <text x="250" y="612" text-anchor="middle">Cartas</text>
+        <text class="sub" x="250" y="554" text-anchor="middle">capítulo V</text>
+      </g>
+    </a>
+  </svg>
+</div>
+
+<footer class="signature">
+  todo lo que somos, guardado acá<br>
+  <a href="ajustes.html" style="font-family:'Karla', sans-serif; font-style:normal; font-size:0.78rem; color:var(--cream-dim); text-decoration:underline;">exportar / importar datos</a>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/common.js"></script>
+</body>
+</html>
